@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Condition Retriever</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-card">
+            <p class="eyebrow">CBIR + RAG Skin Support</p>
+            <h1>Skin Condition Retriever</h1>
+            <p class="hero-copy">
+                Upload a skin image to retrieve the most similar dataset examples and view guidance
+                from the knowledge base. This tool is for educational support only and is not a
+                medical diagnosis.
+            </p>
+
+            <form class="upload-form" method="post" enctype="multipart/form-data">
+                <label class="upload-label" for="image">Choose an image</label>
+                <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png" required>
+                <button type="submit">Retrieve Similar Images</button>
+            </form>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="message-stack">
+                        {% for category, message in messages %}
+                            <div class="message {{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </section>
+
+        {% if result %}
+            <section class="results-card">
+                <div class="results-header">
+                    <div>
+                        <p class="section-label">Analysis complete</p>
+                        <h2>Possible condition: {{ result.prediction_display }}</h2>
+                    </div>
+                    <p class="disclaimer">This result is not a medical diagnosis.</p>
+                </div>
+
+                <div class="results-grid">
+                    <article class="panel">
+                        <h3>Uploaded image</h3>
+                        <img class="preview-image" src="{{ result.uploaded_image_url }}" alt="Uploaded skin image">
+                    </article>
+
+                    <article class="panel">
+                        <h3>Top similar images</h3>
+                        <div class="similar-grid">
+                            {% for image in result.similar_images %}
+                                <div class="similar-item">
+                                    {% if image.exists %}
+                                        <img src="{{ image.url }}" alt="{{ image.label }}">
+                                    {% else %}
+                                        <div class="image-missing">Image not found</div>
+                                    {% endif %}
+                                    <p>{{ image.label }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </article>
+                </div>
+
+                {% if result.has_info %}
+                    <section class="accordion-stack">
+                        <details class="accordion-card" open>
+                            <summary>Description</summary>
+                            <div class="accordion-content">
+                                <p>{{ result.info.description }}</p>
+                            </div>
+                        </details>
+
+                        <details class="accordion-card">
+                            <summary>Symptoms</summary>
+                            <div class="accordion-content">
+                                <ul>
+                                    {% for item in result.info.symptoms %}
+                                        <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details class="accordion-card">
+                            <summary>Causes</summary>
+                            <div class="accordion-content">
+                                <ul>
+                                    {% for item in result.info.causes %}
+                                        <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details class="accordion-card">
+                            <summary>Guidance</summary>
+                            <div class="accordion-content">
+                                <ul>
+                                    {% for item in result.info.guidance %}
+                                        <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details class="accordion-card">
+                            <summary>Tips to follow</summary>
+                            <div class="accordion-content">
+                                <ul>
+                                    {% for item in result.info.advice %}
+                                        <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </details>
+                    </section>
+                {% else %}
+                    <section class="info-card">
+                        <h3>Knowledge base</h3>
+                        <p>No knowledge-base entry was found for this prediction.</p>
+                    </section>
+                {% endif %}
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>

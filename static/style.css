@@ -1,0 +1,355 @@
+:root {
+    --bg: #f5f7fb;
+    --card: rgba(255, 255, 255, 0.92);
+    --card-border: rgba(15, 23, 42, 0.08);
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0ea5a4;
+    --accent-dark: #0f766e;
+    --warm: #f59e0b;
+    --danger-bg: #fee2e2;
+    --danger-text: #991b1b;
+    --shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(14, 165, 164, 0.24), transparent 35%),
+        radial-gradient(circle at top right, rgba(245, 158, 11, 0.18), transparent 28%),
+        linear-gradient(180deg, #eef7ff 0%, var(--bg) 100%);
+    min-height: 100vh;
+}
+
+.page-shell {
+    width: min(1200px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.hero-card,
+.results-card,
+.panel,
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+}
+
+.hero-card {
+    padding: 32px;
+}
+
+.eyebrow,
+.section-label {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    margin: 0 0 10px;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(2.1rem, 4vw, 3.9rem);
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.hero-copy,
+.disclaimer,
+.info-card p,
+li {
+    color: var(--muted);
+    line-height: 1.65;
+}
+
+.upload-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.upload-label {
+    font-weight: 700;
+}
+
+input[type="file"] {
+    flex: 1 1 260px;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px dashed rgba(15, 23, 42, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, var(--accent), #38bdf8);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 10px 24px rgba(14, 165, 164, 0.28);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(14, 165, 164, 0.34);
+}
+
+.message-stack {
+    margin-top: 18px;
+}
+
+.message {
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-weight: 600;
+}
+
+.message.error {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.results-card {
+    margin-top: 28px;
+    padding: 28px;
+}
+
+.results-header {
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) 1fr;
+    gap: 22px;
+}
+
+.panel {
+    padding: 22px;
+}
+
+.preview-image,
+.similar-item img {
+    width: 100%;
+    display: block;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.preview-image {
+    height: 320px;
+}
+
+.similar-item img,
+.image-missing {
+    height: 180px;
+}
+
+.similar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.similar-item {
+    min-width: 0;
+}
+
+.similar-item p {
+    margin: 10px 0 0;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+}
+
+.image-missing {
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 700;
+}
+
+.info-card {
+    padding: 22px;
+}
+
+.info-card-wide {
+    grid-column: 1 / -1;
+}
+
+.accordion-stack {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.accordion-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.accordion-card summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(14, 165, 164, 0.12), rgba(56, 189, 248, 0.14));
+}
+
+.accordion-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.accordion-card summary::after {
+    content: "+";
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--accent-dark);
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.accordion-card[open] summary::after {
+    content: "-";
+}
+
+.accordion-content {
+    padding: 20px 22px 22px;
+}
+
+ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+@media (max-width: 900px) {
+    .results-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .similar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-image {
+        height: 260px;
+    }
+
+    .results-header {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: min(100%, calc(100% - 20px));
+        padding: 16px 0 28px;
+    }
+
+    .hero-card,
+    .results-card,
+    .panel,
+    .info-card,
+    .accordion-card {
+        border-radius: 18px;
+    }
+
+    .hero-card,
+    .results-card,
+    .panel,
+    .info-card,
+    .accordion-content {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+        line-height: 1.1;
+    }
+
+    h2 {
+        font-size: 1.35rem;
+    }
+
+    h3 {
+        font-size: 1.05rem;
+    }
+
+    .upload-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .upload-label {
+        margin-bottom: -4px;
+    }
+
+    input[type="file"],
+    button {
+        width: 100%;
+    }
+
+    .preview-image {
+        height: 220px;
+    }
+
+    .similar-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .similar-item img,
+    .image-missing {
+        height: 220px;
+    }
+
+    .accordion-card summary {
+        padding: 16px;
+        font-size: 1rem;
+    }
+
+    .accordion-content {
+        padding-top: 0;
+    }
+}

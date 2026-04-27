@@ -1,0 +1,151 @@
+{
+  "Acne": {
+    "filipino_name": "Tigyawat",
+    "description": "Acne is a chronic and common inflammatory skin condition in which hair follicles become clogged with excess oil (sebum), dead skin cells, and sometimes bacteria, leading to the formation of various types of lesions on the skin.",
+    "symptoms": [
+      "It presents as whiteheads, blackheads, papules, pustules, nodules, or cysts, often accompanied by redness, swelling, tenderness, and in more severe cases, pain and possible scarring."
+    ],
+    "causes": [
+      "It is primarily caused by increased sebum production, blockage of hair follicles, growth of bacteria such as Cutibacterium acnes, and hormonal changes, especially during puberty, menstruation, or stress."
+    ],
+    "guidance": [
+      "Proper management includes maintaining good facial hygiene, avoiding excessive touching or picking of the skin, choosing non-comedogenic skincare products, managing stress, and consulting a healthcare provider for persistent or severe acne."
+    ],
+    "advice":[
+  "Cleanse the affected areas gently twice a day, use over-the-counter treatments containing benzoyl peroxide or salicylic acid, avoid harsh scrubbing or irritants, protect the skin from excessive sun exposure, reduce friction from tight clothing or accessories, and maintain proper hygiene after sweating.."]
+  },
+  "Warts": {
+    "filipino_name": "Kulugo",
+    "description": "Warts are benign skin growths that develop when the human papillomavirus (HPV) infects the top layer of the skin, causing rapid cell growth that results in rough, raised lesions.",
+    "symptoms": [
+      "They typically appear as small, grainy, rough bumps that may be flesh-colored, white, pink, or brown, sometimes with black dots (clotted blood vessels), and are commonly found on the hands, fingers, or feet."
+    ],
+    "causes": [
+      "They are caused by different strains of HPV and spread through direct skin-to-skin contact or contact with contaminated surfaces, especially when the skin is broken or weakened."
+    ],
+    "guidance": [
+      "Individuals should avoid picking or scratching warts to prevent spreading, maintain proper hygiene, cover the affected area when necessary, and seek medical treatment if the wart is painful, spreading, or persistent."
+    ],
+    "advice":[
+  "Treatment options include applying salicylic acid (peeling medicine), cryotherapy (freezing), laser treatment if needed, or home remedies like duct tape occlusion, while ensuring the area remains clean and protected."]
+  },
+  "Ringworm": {
+    "filipino_name": "Buni",
+    "description": "Ringworm is a contagious fungal infection of the skin, hair, or nails caused by dermatophytes, which thrive in warm and moist environments and affect the outer layer of the skin.",
+    "symptoms": [
+      "It is characterized by a circular or ring-shaped rash with red, scaly edges, a clearer center, itching, and sometimes cracking or peeling of the skin."
+    ],
+    "causes": [
+      "It is caused by fungal organisms transmitted through direct contact with infected individuals, animals, or contaminated objects such as clothing, towels, or surfaces."
+    ],
+    "guidance": [
+      "Management includes keeping the affected area clean and dry, avoiding sharing personal items, maintaining good hygiene, and seeking medical care if the infection spreads or does not improve."
+    ],
+    "advice":[
+    "Apply over-the-counter antifungal creams or ointments consistently, wash and dry the area thoroughly, wear loose and breathable clothing, and continue treatment even after symptoms improve to prevent recurrence."]
+  },
+  "Folliculitis": {
+    "filipino_name": "Folliculitis",
+    "description": "Folliculitis is an inflammatory condition affecting hair follicles, often resulting from infection, irritation, or blockage, which can occur anywhere hair grows on the body.",
+    "symptoms": [
+      "It appears as clusters of small red or pus-filled bumps around hair follicles, accompanied by itching, burning sensations, tenderness, and sometimes crusting or swelling."
+    ],
+    "causes": [
+      "It may be caused by bacterial infections (commonly Staphylococcus aureus), fungal infections, friction from clothing, shaving, sweating, or exposure to contaminated water sources like hot tubs."
+    ],
+    "guidance": [
+      "Preventive care includes maintaining proper hygiene, avoiding tight or irritating clothing, using clean shaving equipment, and seeking medical attention if the condition worsens or becomes recurrent."
+    ],
+    "advice":[
+  "Wash the affected area regularly with mild soap, avoid shaving irritated skin or shave carefully using clean tools, wear loose clothing, keep skin dry, avoid poorly maintained pools or hot tubs, and consult a healthcare provider if symptoms persist."]
+  },
+  "Eczema": {
+    "filipino_name": "Eksema",
+    "description": "Eczema, also known as atopic dermatitis, is a chronic inflammatory skin condition characterized by a weakened skin barrier that leads to dryness, irritation, and sensitivity.",
+    "symptoms": [
+      "It commonly presents as dry, cracked skin, red or inflamed patches, intense itching, and sometimes oozing, crusting, or thickened skin from prolonged scratching."
+    ],
+    "causes": [
+      "It is caused by a combination of genetic predisposition, immune system dysfunction, and environmental triggers such as allergens, irritants, weather changes, and stress."
+    ],
+    "guidance": [
+      "Management involves maintaining skin hydration, identifying and avoiding triggers, using gentle and fragrance-free products, and seeking medical care for flare-ups or severe cases."
+    ],
+    "advice":[
+  "Apply moisturizers frequently (especially after bathing), take short lukewarm baths, use mild non-soap cleansers, pat the skin dry instead of rubbing, avoid harsh chemicals or fabrics, and consider prescribed treatments if needed."]
+  },
+  "Impetigo": {
+    "filipino_name": "Impetigo",
+    "description": "Impetigo is a highly contagious bacterial skin infection that primarily affects infants and children, involving the superficial layers of the skin.",
+    "symptoms": [
+      "It begins as red sores or blisters that quickly rupture, ooze, and form characteristic honey-colored crusts, often accompanied by itching and mild discomfort."
+    ],
+    "causes": [
+      "It is caused by bacteria such as Staphylococcus aureus or Streptococcus pyogenes and spreads easily through direct contact or contaminated items."
+    ],
+    "guidance": [
+      "Proper care includes maintaining cleanliness, avoiding scratching or touching the lesions, preventing spread to others, and seeking medical treatment when necessary."
+    ],
+    "advice":[
+    "Gently clean the affected area, apply prescribed or over-the-counter antibiotic ointments, cover with nonstick bandages, wash hands frequently, and avoid sharing personal items like towels or clothing."]
+  },
+  "Psoriasis": {
+    "filipino_name": "Soryasis",
+    "description": "Psoriasis is a chronic autoimmune disorder that accelerates the life cycle of skin cells, causing them to build up rapidly on the surface.",
+    "symptoms": [
+      "It results in thick, silvery scales, red patches, dry or cracked skin, itching, burning, and sometimes joint pain in more severe cases."
+    ],
+    "causes": [
+      "It is caused by immune system dysfunction and genetic factors, with triggers such as infections, stress, cold weather, or certain medications."
+    ],
+    "guidance": [
+      "Management includes maintaining skin moisture, avoiding known triggers, following prescribed treatments, and monitoring flare-ups."
+    ],
+    "advice":[
+  " Use moisturizers regularly, undergo controlled exposure to sunlight or UVB therapy as advised, apply medicated creams, consider supplements like fish oil, and follow medical guidance for long-term control."]
+  },
+  "Dermatitis": {
+    "filipino_name": "Dermatitis",
+    "description": "Dermatitis is a broad term for skin inflammation resulting from irritation, allergic reactions, or environmental factors, affecting the skin’s protective barrier.",
+    "symptoms": [
+      "It presents with redness, swelling, itching, dryness, and sometimes blistering or peeling of the skin."
+    ],
+    "causes": [
+      "It may be caused by allergens, irritants such as chemicals or soaps, environmental conditions, or underlying skin sensitivity."
+    ],
+    "guidance": [
+      "Management includes identifying and avoiding triggers, maintaining skin hydration, and using gentle skincare routines."
+    ],
+    "advice":[
+  "Apply anti-itch creams, moisturize frequently, use cool compresses to relieve irritation, take warm (not hot) baths, use medicated shampoos if needed, avoid scratching, and manage stress levels."]
+  },
+  "Keratosis": {
+    "filipino_name": "Keratoses",
+    "description": "Keratosis refers to non-cancerous skin growths, such as seborrheic keratosis, that develop due to the buildup of keratin on the skin surface.",
+    "symptoms": [
+      "These appear as waxy, rough, or wart-like growths that may be brown, black, or tan, often slightly raised and varying in size."
+    ],
+    "causes": [
+      "They are commonly associated with aging and genetic predisposition, and are not caused by infection."
+    ],
+    "guidance": [
+      "Although usually harmless, individuals should monitor any changes in size, color, or texture and consult a doctor if abnormalities are noticed."
+    ],
+    "advice":[
+  "Maintain proper skin care, use moisturizers, avoid excessive friction, apply medicated creams if recommended, and use a humidifier to prevent skin dryness."]
+  },
+  "Melanoma": {
+    "filipino_name": "Melanoma",
+    "description": "Melanoma is a serious and potentially life-threatening form of skin cancer that develops in melanocytes, the cells responsible for producing skin pigment (melanin).",
+    "symptoms": [
+      "It is characterized by unusual moles or skin lesions with asymmetry, irregular borders, multiple colors, increasing diameter, and changes over time, sometimes accompanied by itching, bleeding, or crusting."
+    ],
+    "causes": [
+      "It is primarily caused by excessive exposure to ultraviolet (UV) radiation from sunlight or tanning beds, along with genetic factors and a history of severe sunburns."
+    ],
+    "guidance": [
+      "Early detection is critical, so individuals should regularly examine their skin, use sun protection measures, and seek immediate medical attention for any suspicious changes."
+    ],
+    "advice":["Perform monthly skin self-examinations, apply sunscreen daily, wear protective clothing, avoid peak sun hours, maintain emotional and mental support, and attend regular medical follow-ups for monitoring."]
+  }
+}

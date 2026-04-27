@@ -3,4 +3,4 @@ gunicorn
 numpy
 opencv-python
 scikit-learn
-tensorflow
+tensorflow-cpu

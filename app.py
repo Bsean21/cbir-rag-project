@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import threading
 from collections import Counter
 from pathlib import Path
 
@@ -8,7 +9,6 @@ import cv2
 import numpy as np
 from flask import Flask, flash, render_template, request
 from sklearn.neighbors import NearestNeighbors
-from tensorflow.keras.models import Model, load_model
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -30,9 +30,6 @@ app.config["SECRET_KEY"] = os.environ.get("FLASK_SECRET_KEY", "dev-secret-key")
 app.config["MAX_CONTENT_LENGTH"] = 8 * 1024 * 1024
 
 
-model = load_model(MODEL_PATH)
-feature_model = Model(inputs=model.input, outputs=model.layers[-2].output)
-
 embeddings = np.load(EMBEDDINGS_PATH, allow_pickle=True)
 labels = np.load(LABELS_PATH, allow_pickle=True)
 paths = np.load(PATHS_PATH, allow_pickle=True)
@@ -43,6 +40,9 @@ with KNOWLEDGE_BASE_PATH.open("r", encoding="utf-8") as kb_file:
 neighbor_count = min(3, len(embeddings))
 index = NearestNeighbors(n_neighbors=neighbor_count, metric="euclidean")
 index.fit(embeddings)
+
+feature_model = None
+model_lock = threading.Lock()
 
 
 def allowed_file(filename):
@@ -86,6 +86,23 @@ def image_to_data_url(image_rgb):
     return f"data:image/jpeg;base64,{encoded}"
 
 
+def get_feature_model():
+    global feature_model
+
+    if feature_model is None:
+        with model_lock:
+            if feature_model is None:
+                from tensorflow.keras.models import Model, load_model
+
+                loaded_model = load_model(MODEL_PATH)
+                feature_model = Model(
+                    inputs=loaded_model.input,
+                    outputs=loaded_model.layers[-2].output,
+                )
+
+    return feature_model
+
+
 def file_to_data_url(image_path):
     image_bgr = cv2.imread(str(image_path))
     if image_bgr is None:
@@ -95,8 +112,9 @@ def file_to_data_url(image_path):
 
 
 def analyze_image(image_bgr):
+    model = get_feature_model()
     image_batch = np.expand_dims(preprocess(image_bgr), axis=0)
-    query_vector = feature_model.predict(image_batch, verbose=0).reshape(1, -1)
+    query_vector = model.predict(image_batch, verbose=0).reshape(1, -1)
 
     _, indices = index.kneighbors(query_vector)
     retrieved_labels = [labels[i] for i in indices[0]]

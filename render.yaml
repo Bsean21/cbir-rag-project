@@ -4,10 +4,12 @@ services:
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT app:app
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --timeout 180 app:app
     healthCheckPath: /
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.10
       - key: FLASK_SECRET_KEY
         generateValue: true
+      - key: CUDA_VISIBLE_DEVICES
+        value: "-1"
